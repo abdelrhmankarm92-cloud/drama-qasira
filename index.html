@@ -155,6 +155,9 @@ h1 em{font-style:normal;color:var(--gold);display:block}
 .ep p{margin:0;color:var(--grey);font-size:14px;line-height:1.65}
 .ep .meta{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gold);font-weight:700}
 .ep .meta span{color:var(--grey);font-weight:500}
+.ep .meta a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(245,166,35,.35);color:var(--gold);text-decoration:none;font-weight:700;transition:.2s}
+.ep .meta a:hover{background:rgba(245,166,35,.12);border-color:var(--gold)}
+.ep .thumb a{display:block;position:relative}
 
 /* features */
 .feats{display:grid;gap:16px;grid-template-columns:1fr}
@@ -216,9 +219,9 @@ footer a{color:var(--gold-l)}
         <h1>حكاية كاملة<em>في أقل من دقيقة</em></h1>
         <p class="lead">كل حلقة قصة مصرية من أولها لآخرها: مشكلة، سر، وضحة في آخر ثانية. من غير ما تسيب موبايلك.</p>
         <div class="btns">
-          <a class="btn btn-primary" href="https://www.youtube.com/@dramaqasiraai" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="https://youtube.com/shorts/fop9ZkRQwbY" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            شاهد الحلقات
+            شاهد الحلقة الأولى
           </a>
           <a class="btn btn-ghost" href="https://www.facebook.com/dramaqasiraai" target="_blank" rel="noopener">
             صفحتنا على فيسبوك
@@ -226,9 +229,11 @@ footer a{color:var(--gold-l)}
         </div>
       </div>
       <div class="poster">
-        <img src="poster-hero.jpg" alt="الحلقة الأولى: الشاحن">
-        <div class="tag">الحلقة الأولى</div>
-        <div class="play"><span></span></div>
+        <a href="https://youtube.com/shorts/fop9ZkRQwbY" target="_blank" rel="noopener" style="display:block;position:relative">
+          <img src="poster-hero.jpg" alt="الحلقة الأولى: الشاحن">
+          <div class="tag">الحلقة الأولى · شغّالة</div>
+          <div class="play"><span></span></div>
+        </a>
       </div>
     </div>
   </section>
@@ -240,19 +245,25 @@ footer a{color:var(--gold-l)}
           <h2>الحلقات</h2>
           <p>حلقة جديدة كل يوم. كل واحدة قصة لوحدها.</p>
         </div>
-        <a href="https://www.youtube.com/@dramaqasiraai" target="_blank" rel="noopener">كل الحلقات ←</a>
+        <a href="https://youtube.com/shorts/fop9ZkRQwbY" target="_blank" rel="noopener">شاهد الحلقة الأولى ←</a>
       </div>
 
       <div class="grid" id="epGrid">
         <article class="ep">
           <div class="thumb">
-            <img src="ep1.jpg" alt="الشاحن">
-            <div class="dur">0:45</div>
+            <a href="https://www.facebook.com/reel/2991530851211576/" target="_blank" rel="noopener">
+              <img src="ep1.jpg" alt="الشاحن">
+              <div class="play"><span></span></div>
+            </a>
+            <div class="dur">0:34</div>
           </div>
           <div class="body">
             <h3>الشاحن</h3>
             <p>الحاج صابر قرر يبطّل أكل بعد نص الليل، وطلب من موبايله ينبهه. الموبايل وافق… بشرط.</p>
-            <div class="meta" id="ep1link"><span>تُنشر النهاردة</span></div>
+            <div class="meta" id="ep1link">
+              <a href="https://youtube.com/shorts/fop9ZkRQwbY" target="_blank" rel="noopener">شاهد على يوتيوب</a>
+              <a href="https://www.facebook.com/reel/2991530851211576/" target="_blank" rel="noopener">على فيسبوك</a>
+            </div>
           </div>
         </article>
 

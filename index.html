@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دراما قصيرة AI — حكايات مصرية في أقل من دقيقة</title>
+<meta name="description" content="دراما قصيرة بالذكاء الاصطناعي. كل حلقة حكاية مصرية كاملة في أقل من دقيقة، بمشكلة وسر وضحة في آخر ثانية.">
+<meta property="og:title" content="دراما قصيرة AI">
+<meta property="og:description" content="حكايات مصرية كاملة في أقل من دقيقة. حلقة جديدة كل يوم.">
+<meta property="og:image" content="cover.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08080d;
+  --ink2:#101018;
+  --card:#14121b;
+  --gold:#f5a623;
+  --gold-l:#ffcd78;
+  --ember:#d63e26;
+  --white:#f7f4f0;
+  --grey:#a8a29e;
+  --line:rgba(245,166,35,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink);
+  color:var(--white);
+  font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(8,8,13,.72);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.brand span small{display:block;font-size:11px;color:var(--grey);font-weight:500;letter-spacing:.5px}
+.nav .links{display:none;gap:22px;margin-inline-start:auto;color:var(--grey);font-weight:500;font-size:15px}
+.nav .links a:hover{color:var(--gold)}
+.nav .cta{
+  margin-inline-start:auto;
+  background:linear-gradient(135deg,var(--gold),#e2891a);
+  color:#1a1206;font-weight:800;font-size:14px;
+  padding:9px 16px;border-radius:999px;white-space:nowrap;
+}
+@media(min-width:860px){
+  .nav .links{display:flex}
+  .nav .cta{margin-inline-start:0}
+}
+
+/* hero */
+.hero{position:relative;padding:54px 0 34px;overflow:hidden}
+.hero:before{
+  content:"";position:absolute;inset:-20% -10% auto -10%;height:620px;
+  background:
+    radial-gradient(46% 60% at 70% 20%,rgba(214,62,38,.38),transparent 70%),
+    radial-gradient(40% 55% at 26% 40%,rgba(245,166,35,.20),transparent 70%);
+  filter:blur(10px);pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:48px}}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-size:13px;color:var(--gold-l);
+  background:rgba(245,166,35,.07);margin-bottom:18px;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember);display:inline-block}
+h1{
+  font-size:clamp(40px,8vw,72px);line-height:1.05;margin:0 0 16px;font-weight:900;letter-spacing:-1px;
+}
+h1 em{font-style:normal;color:var(--gold);display:block}
+.lead{font-size:clamp(16px,2.4vw,20px);color:#cfc8c2;margin:0 0 28px;max-width:34ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:14px 22px;border-radius:14px;font-weight:800;font-size:16px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--gold),#e08a15);color:#1a1206;box-shadow:0 12px 30px -12px rgba(245,166,35,.7)}
+.btn-ghost{border:1px solid rgba(255,255,255,.16);color:var(--white);background:rgba(255,255,255,.03)}
+.btn svg{width:18px;height:18px}
+
+.poster{
+  position:relative;border-radius:24px;overflow:hidden;
+  aspect-ratio:4/5;background:var(--card);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.06);
+}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster .play{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));
+}
+.poster .play span{
+  width:78px;height:78px;border-radius:50%;
+  background:rgba(245,166,35,.95);display:grid;place-items:center;
+  box-shadow:0 0 0 10px rgba(245,166,35,.16), 0 18px 40px -12px rgba(0,0,0,.8);
+}
+.poster .play span:after{
+  content:"";border-style:solid;border-width:14px 0 14px 22px;
+  border-color:transparent transparent transparent #1a1206;margin-inline-start:5px;
+}
+.poster .tag{
+  position:absolute;top:14px;inset-inline-start:14px;
+  background:rgba(8,8,13,.72);border:1px solid var(--line);
+  color:var(--gold-l);font-size:12px;font-weight:700;
+  padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px);
+}
+
+/* section head */
+.sec{padding:56px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(24px,4vw,34px);margin:0;font-weight:900}
+.sec-head p{margin:6px 0 0;color:var(--grey);font-size:15px}
+.sec-head a{color:var(--gold);font-weight:700;font-size:14px;white-space:nowrap}
+
+/* episodes */
+.grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.ep{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .18s ease, border-color .18s ease;
+}
+.ep:hover{transform:translateY(-4px);border-color:var(--line)}
+.ep .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0d0d13}
+.ep .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ep .thumb .dur{
+  position:absolute;bottom:10px;inset-inline-start:10px;
+  background:rgba(8,8,13,.8);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;color:#fff;
+}
+.ep .thumb .soon{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(8,8,13,.55);font-weight:800;color:var(--gold-l);font-size:14px;letter-spacing:.4px;
+}
+.ep .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ep h3{margin:0;font-size:18px;font-weight:800}
+.ep p{margin:0;color:var(--grey);font-size:14px;line-height:1.65}
+.ep .meta{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gold);font-weight:700}
+.ep .meta span{color:var(--grey);font-weight:500}
+
+/* features */
+.feats{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.feats{grid-template-columns:repeat(3,1fr)}}
+.feat{
+  border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+}
+.feat .ic{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(245,166,35,.12);color:var(--gold);margin-bottom:14px;font-size:20px;
+}
+.feat h3{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--grey);font-size:14px}
+
+/* follow */
+.follow{
+  margin:20px 0 60px;border-radius:26px;padding:38px 26px;text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(70% 120% at 50% 0%,rgba(214,62,38,.35),transparent 70%),
+    linear-gradient(180deg,#17121c,#0c0b12);
+  border:1px solid var(--line);
+}
+.follow h2{margin:0 0 8px;font-size:clamp(22px,4vw,32px);font-weight:900}
+.follow p{margin:0 auto 22px;color:#cfc8c2;max-width:44ch}
+.socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.socials a{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);font-weight:700;font-size:14px;background:rgba(255,255,255,.03);
+}
+.socials a:hover{border-color:var(--gold);color:var(--gold)}
+footer{border-top:1px solid rgba(255,255,255,.07);padding:26px 0 40px;color:var(--grey);font-size:13px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer a{color:var(--gold-l)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="دراما قصيرة AI">
+      <span>دراما قصيرة AI<small>حكايات في دقيقة</small></span>
+    </a>
+    <nav class="links">
+      <a href="#episodes">الحلقات</a>
+      <a href="#how">إزاي بنعملها</a>
+      <a href="#follow">تابعنا</a>
+    </nav>
+    <a class="cta" href="https://www.facebook.com/dramaqasiraai" target="_blank" rel="noopener">تابعنا على فيسبوك</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge"><i></i> دراما قصيرة بالذكاء الاصطناعي</div>
+        <h1>حكاية كاملة<em>في أقل من دقيقة</em></h1>
+        <p class="lead">كل حلقة قصة مصرية من أولها لآخرها: مشكلة، سر، وضحة في آخر ثانية. من غير ما تسيب موبايلك.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://www.youtube.com/@dramaqasiraai" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            شاهد الحلقات
+          </a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/dramaqasiraai" target="_blank" rel="noopener">
+            صفحتنا على فيسبوك
+          </a>
+        </div>
+      </div>
+      <div class="poster">
+        <img src="poster-hero.jpg" alt="الحلقة الأولى: الشاحن">
+        <div class="tag">الحلقة الأولى</div>
+        <div class="play"><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="episodes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>الحلقات</h2>
+          <p>حلقة جديدة كل يوم. كل واحدة قصة لوحدها.</p>
+        </div>
+        <a href="https://www.youtube.com/@dramaqasiraai" target="_blank" rel="noopener">كل الحلقات ←</a>
+      </div>
+
+      <div class="grid" id="epGrid">
+        <article class="ep">
+          <div class="thumb">
+            <img src="ep1.jpg" alt="الشاحن">
+            <div class="dur">0:45</div>
+          </div>
+          <div class="body">
+            <h3>الشاحن</h3>
+            <p>الحاج صابر قرر يبطّل أكل بعد نص الليل، وطلب من موبايله ينبهه. الموبايل وافق… بشرط.</p>
+            <div class="meta" id="ep1link"><span>تُنشر النهاردة</span></div>
+          </div>
+        </article>
+
+        <article class="ep">
+          <div class="thumb">
+            <img src="ep2.jpg" alt="الشقة الرخيصة">
+            <div class="soon">قريبًا</div>
+          </div>
+          <div class="body">
+            <h3>الشقة الرخيصة</h3>
+            <p>شقة في وسط البلد بنص التمن، وفيها أوضة واحدة مقفولة. صاحب الشقة قال متفتحهاش.</p>
+            <div class="meta"><span>الحلقة الثانية</span></div>
+          </div>
+        </article>
+
+        <article class="ep">
+          <div class="thumb">
+            <img src="ep3.jpg" alt="الرسالة">
+            <div class="soon">قريبًا</div>
+          </div>
+          <div class="body">
+            <h3>رسالة من رقم أبويا</h3>
+            <p>كل صباح رسالة من رقم والده المتوفّي. وكل مرة يرد عليها… بترد حد تاني.</p>
+            <div class="meta"><span>الحلقة الثالثة</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>إزاي بنعملها</h2>
+          <p>من غير كاميرات ومن غير فريق. أدوات بس.</p>
+        </div>
+      </div>
+      <div class="feats">
+        <div class="feat">
+          <div class="ic">✍️</div>
+          <h3>قصة في سطر</h3>
+          <p>كل حلقة بتبدأ بفكرة واحدة: موقف غريب، وبعدين ضحة تقلب الدنيا.</p>
+        </div>
+        <div class="feat">
+          <div class="ic">🎬</div>
+          <h3>مشاهد بالذكاء الاصطناعي</h3>
+          <p>الشخصيات والكادرات بتتعمل مرة واحدة، وبتفضل ثابتة في كل حلقة من الحلقات.</p>
+        </div>
+        <div class="feat">
+          <div class="ic">🎙️</div>
+          <h3>صوت مصري</h3>
+          <p>الحوار بالمصري وبإيقاع سريع، وبعنوان مكتوب على الشاشة لكل جملة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="follow">
+    <div class="follow">
+      <h2>حلقة جديدة كل يوم</h2>
+      <p>تابعنا على فيسبوك ويوتيوب، ولو عندك فكرة قصة ابعتلنا.</p>
+      <div class="socials">
+        <a href="https://www.facebook.com/dramaqasiraai" target="_blank" rel="noopener">فيسبوك</a>
+        <a href="https://www.youtube.com/@dramaqasiraai" target="_blank" rel="noopener">يوتيوب</a>
+        <a href="https://www.tiktok.com/@nexoramasr" target="_blank" rel="noopener">تيك توك</a>
+        <a href="https://wa.me/201286656319" target="_blank" rel="noopener">واتساب</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>© <span id="yr">2026</span> دراما قصيرة AI — كل الحقوق محفوظة</div>
+    <div>حكايات من إنتاج <a href="https://nexora-mu-jade.vercel.app" target="_blank" rel="noopener">NEXORA Egypt</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
